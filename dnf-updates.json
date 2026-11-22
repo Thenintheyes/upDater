@@ -17,6 +17,22 @@
       "old_version": "1:50.6-1.fc44"
     },
     {
+      "name": "exfatprogs",
+      "arch": "x86_64",
+      "version": "1.4.4-1.fc44",
+      "repository": "updates",
+      "size": "380.9 KiB",
+      "old_version": "1.4.3-1.fc44"
+    },
+    {
+      "name": "ffmpeg-free",
+      "arch": "x86_64",
+      "version": "8.1.3-3.fc44",
+      "repository": "updates",
+      "size": "2.6 MiB",
+      "old_version": "8.1.3-2.fc44"
+    },
+    {
       "name": "firefox",
       "arch": "x86_64",
       "version": "160.0-1.fc44",
@@ -129,6 +145,62 @@
       "old_version": "3.15.2-1.fc44"
     },
     {
+      "name": "libavcodec-free",
+      "arch": "x86_64",
+      "version": "8.1.3-3.fc44",
+      "repository": "updates",
+      "size": "10.4 MiB",
+      "old_version": "8.1.3-2.fc44"
+    },
+    {
+      "name": "libavdevice-free",
+      "arch": "x86_64",
+      "version": "8.1.3-3.fc44",
+      "repository": "updates",
+      "size": "248.2 KiB",
+      "old_version": "8.1.3-2.fc44"
+    },
+    {
+      "name": "libavfilter-free",
+      "arch": "x86_64",
+      "version": "8.1.3-3.fc44",
+      "repository": "updates",
+      "size": "4.3 MiB",
+      "old_version": "8.1.3-2.fc44"
+    },
+    {
+      "name": "libavformat-free",
+      "arch": "x86_64",
+      "version": "8.1.3-3.fc44",
+      "repository": "updates",
+      "size": "2.8 MiB",
+      "old_version": "8.1.3-2.fc44"
+    },
+    {
+      "name": "libavutil-free",
+      "arch": "x86_64",
+      "version": "8.1.3-3.fc44",
+      "repository": "updates",
+      "size": "975.2 KiB",
+      "old_version": "8.1.3-2.fc44"
+    },
+    {
+      "name": "libepubgen",
+      "arch": "x86_64",
+      "version": ".1.2-1.fc44",
+      "repository": "updates",
+      "size": "396.3 KiB",
+      "old_version": ".1.1-22.fc44"
+    },
+    {
+      "name": "libluksmeta",
+      "arch": "x86_64",
+      "version": "11-1.fc44",
+      "repository": "updates",
+      "size": "45.0 KiB",
+      "old_version": "10-2.fc44"
+    },
+    {
       "name": "libodfgen",
       "arch": "x86_64",
       "version": ".1.9-1.fc44",
@@ -137,12 +209,44 @@
       "old_version": ".1.8-16.fc44"
     },
     {
+      "name": "librados2",
+      "arch": "x86_64",
+      "version": "2:20.2.5-1.fc44",
+      "repository": "updates",
+      "size": "16.3 MiB",
+      "old_version": "2:20.2.4-1.fc44"
+    },
+    {
+      "name": "librbd1",
+      "arch": "x86_64",
+      "version": "2:20.2.5-1.fc44",
+      "repository": "updates",
+      "size": "12.8 MiB",
+      "old_version": "2:20.2.4-1.fc44"
+    },
+    {
       "name": "librepo",
       "arch": "x86_64",
       "version": "1.22.0-1.fc44",
       "repository": "updates",
       "size": "257.0 KiB",
       "old_version": "1.21.2-1.fc44"
+    },
+    {
+      "name": "libswresample-free",
+      "arch": "x86_64",
+      "version": "8.1.3-3.fc44",
+      "repository": "updates",
+      "size": "155.2 KiB",
+      "old_version": "8.1.3-2.fc44"
+    },
+    {
+      "name": "libswscale-free",
+      "arch": "x86_64",
+      "version": "8.1.3-3.fc44",
+      "repository": "updates",
+      "size": "1.0 MiB",
+      "old_version": "8.1.3-2.fc44"
     },
     {
       "name": "libvirt-client",
@@ -361,6 +465,14 @@
       "old_version": "12.0.0-5.fc44"
     },
     {
+      "name": "libvisio",
+      "arch": "x86_64",
+      "version": ".1.12-1.fc44",
+      "repository": "updates",
+      "size": "716.7 KiB",
+      "old_version": ".1.11-1.fc44"
+    },
+    {
       "name": "libwinpr",
       "arch": "x86_64",
       "version": "2:3.33.1-1.fc44",
@@ -375,6 +487,14 @@
       "repository": "updates",
       "size": "292.6 KiB",
       "old_version": ".3.29-1.fc44"
+    },
+    {
+      "name": "luksmeta",
+      "arch": "x86_64",
+      "version": "11-1.fc44",
+      "repository": "updates",
+      "size": "23.4 KiB",
+      "old_version": "10-2.fc44"
     },
     {
       "name": "mesa-dri-drivers",
@@ -473,6 +593,14 @@
       "old_version": "2.0.39-1.fc44"
     },
     {
+      "name": "openapv-libs",
+      "arch": "x86_64",
+      "version": "1.1.3.0-1.fc44",
+      "repository": "updates",
+      "size": "145.7 KiB",
+      "old_version": ".2.1.2-1.fc44"
+    },
+    {
       "name": "qt6-qtdeclarative",
       "arch": "x86_64",
       "version": "6.11.2-3.fc44",
@@ -481,13 +609,13 @@
       "old_version": "6.11.2-2.fc44"
     }
   ],
-  "count": 60,
+  "count": 76,
   "installing": 5,
-  "replacing": 60,
+  "replacing": 76,
   "removing": 5,
-  "download_size": "862 MiB",
+  "download_size": "880 MiB",
   "extra_size": "69 MiB",
-  "install_size": "2 GiB",
+  "install_size": "3 GiB",
   "remove_size": "2 GiB",
   "error": null
 }

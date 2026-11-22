@@ -20,10 +20,6 @@ function bindCard(card) {
     if (button.disabled) return;
     await startUpgrade(card, button, card.dataset.package);
   });
-
-  card.querySelector(".more-button").addEventListener("click", () => {
-    showToast(`${card.dataset.name}: ${card.dataset.size} download`);
-  });
 }
 
 function setUpgradeProgress(button, updating) {
@@ -113,9 +109,6 @@ function renderPackages(packages) {
             <span>${escapeHtml(pkg.size)}</span>
           </div>
         </div>
-        <button class="more-button" type="button" aria-label="Show ${escapeHtml(pkg.name)} update details">
-          <svg viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></svg>
-        </button>
         <button class="update-button" type="button">Update</button>
       </article>`;
   }).join("");
@@ -145,7 +138,7 @@ async function loadUpdates(refresh = false) {
     document.querySelector(".count-badge").textContent = data.count || data.packages?.length || 0;
     document.getElementById("downloadSize").textContent = data.download_size || "0 MiB";
     document.getElementById("installSize").textContent =
-      data.extra_size ? `${data.extra_size} extra` : "0 MiB";
+      data.extra_size || "0 MiB";
   } catch (error) {
     showToast(error instanceof Error ? error.message : "Could not read DNF package updates");
   }
@@ -248,7 +241,9 @@ searchOverlay.addEventListener("click", (event) => {
 });
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") closeSearch();
+  if (event.key === "Escape") {
+    closeSearch();
+  }
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "f") {
     event.preventDefault();
     searchOverlay.classList.add("open");
@@ -264,16 +259,4 @@ searchInput.addEventListener("input", () => {
   });
 });
 
-document.getElementById("sortButton").addEventListener("click", (event) => {
-  const label = event.currentTarget.querySelector("span");
-  if (label.textContent.includes("Recommended")) {
-    label.textContent = "Sort: Name";
-    cards.sort((a, b) => a.dataset.name.localeCompare(b.dataset.name));
-  } else {
-    label.textContent = "Sort: Recommended";
-  }
-  const list = document.getElementById("updateList");
-  cards.forEach((card) => list.appendChild(card));
-});
-
-  loadUpdates();
+loadUpdates();

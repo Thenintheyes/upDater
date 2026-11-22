@@ -17,6 +17,10 @@ REPOSITORY_RE = re.compile(
 )
 COUNT_RE = re.compile(r"^ (Installing|Upgrading|Replacing|Removing):\s+(\d+) packages", re.MULTILINE)
 TOTAL_RE = re.compile(r"^Total size of inbound packages is ([^.]+\b)", re.MULTILINE)
+DOWNLOAD_SIZE_RE = re.compile(
+    r"^Total (?:download|inbound) size:\s*(?P<size>[\d.]+\s*(?:[KMGT]?i?B|[KMGT])(?:\b|$))",
+    re.MULTILINE | re.IGNORECASE,
+)
 EXTRA_RE = re.compile(
     r"^After this operation, (.+?) extra will be used "
     r"\(install (.+?), remove (.+?)\)\.",
@@ -27,6 +31,40 @@ UPGRADE_JOBS_LOCK = threading.Lock()
 UPGRADE_QUEUE = Queue()
 UPGRADE_WORKER = None
 UPGRADE_WORKER_LOCK = threading.Lock()
+
+
+def parse_size(size_text):
+    match = re.match(r"([\d.]+)\s*([KMGT]?i?B|[KMGT])", size_text.strip(), re.IGNORECASE)
+    if not match:
+        return 0
+    value = float(match.group(1))
+    unit = match.group(2).upper()
+    multipliers = {
+        "B": 1,
+        "K": 1024,
+        "KB": 1024,
+        "KIB": 1024,
+        "M": 1024 ** 2,
+        "MB": 1024 ** 2,
+        "MIB": 1024 ** 2,
+        "G": 1024 ** 3,
+        "GB": 1024 ** 3,
+        "GIB": 1024 ** 3,
+        "T": 1024 ** 4,
+        "TB": 1024 ** 4,
+        "TIB": 1024 ** 4,
+    }
+    return int(value * multipliers.get(unit, 1))
+
+
+def format_size(byte_size):
+    if byte_size >= 1024 ** 3:
+        return f"{byte_size / 1024 ** 3:.1f} GiB"
+    if byte_size >= 1024 ** 2:
+        return f"{byte_size / 1024 ** 2:.1f} MiB"
+    if byte_size >= 1024:
+        return f"{byte_size / 1024:.1f} KiB"
+    return f"{byte_size} B"
 
 
 def parse_dnf(output):
@@ -75,7 +113,17 @@ def parse_dnf(output):
 
     counts = {name: int(count) for name, count in COUNT_RE.findall(output)}
     total_match = TOTAL_RE.search(output)
+    download_match = DOWNLOAD_SIZE_RE.search(output)
     extra_match = EXTRA_RE.search(output)
+    package_total = sum(parse_size(package["size"]) for package in upgrades)
+    if package_total:
+        download_size = format_size(package_total)
+    elif total_match:
+        download_size = total_match.group(1).strip()
+    elif download_match:
+        download_size = download_match.group("size").strip()
+    else:
+        download_size = "0 MiB"
 
     return {
         "packages": upgrades,
@@ -83,7 +131,7 @@ def parse_dnf(output):
         "installing": counts.get("Installing", 0),
         "replacing": counts.get("Replacing", 0),
         "removing": counts.get("Removing", 0),
-        "download_size": total_match.group(1).strip() if total_match else "0 MiB",
+        "download_size": download_size,
         "extra_size": extra_match.group(1).strip() if extra_match else "0 MiB",
         "install_size": extra_match.group(2).strip() if extra_match else "0 MiB",
         "remove_size": extra_match.group(3).strip() if extra_match else "0 MiB",
@@ -109,7 +157,14 @@ def get_updates(refresh=False):
     if refresh or not CACHE.exists():
         return refresh_updates()
     try:
-        return json.loads(CACHE.read_text(encoding="utf-8"))
+        data = json.loads(CACHE.read_text(encoding="utf-8"))
+        package_total = sum(
+            parse_size(package.get("size", ""))
+            for package in data.get("packages", [])
+        )
+        if package_total:
+            data["download_size"] = format_size(package_total)
+        return data
     except json.JSONDecodeError:
         return refresh_updates()
 
