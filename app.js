@@ -90,17 +90,43 @@ function getPackageIcon(name) {
   };
 }
 
+function getUpdatePriority(pkg) {
+  const advisoryType = (pkg.type || "unclassified").toLowerCase();
+  const severity = (pkg.severity || "none").toLowerCase();
+
+  if (advisoryType === "security") {
+    if (severity === "critical") {
+      return { label: "Critical security", className: "critical" };
+    }
+    if (severity === "important") {
+      return { label: "Important security", className: "security" };
+    }
+    return { label: `${severity === "none" ? "Security" : `${severity} security`}`, className: "security" };
+  }
+  if (advisoryType === "bugfix") {
+    return { label: "Bug fix", className: "bugfix" };
+  }
+  if (advisoryType === "enhancement") {
+    return { label: "Enhancement", className: "recommended" };
+  }
+  if (advisoryType === "newpackage") {
+    return { label: "New package", className: "recommended" };
+  }
+  return { label: "Unclassified update", className: "package" };
+}
+
 function renderPackages(packages) {
   updateList.innerHTML = packages.map((pkg) => {
     const oldVersion = pkg.old_version ? pkg.old_version : "installed";
     const icon = getPackageIcon(pkg.name);
+    const priority = getUpdatePriority(pkg);
     return `
       <article class="update-card" data-name="${escapeHtml(pkg.name)}" data-package="${escapeHtml(pkg.name)}" data-size="${escapeHtml(pkg.size)}">
         <div class="app-icon ${icon.className}" aria-hidden="true">${icon.markup}</div>
         <div class="update-details">
           <div class="title-row">
             <h3>${escapeHtml(pkg.name)}</h3>
-            <span class="tag package">${escapeHtml(pkg.repository)}</span>
+            <span class="tag ${priority.className}" title="Update priority">${priority.label}</span>
           </div>
           <p>${escapeHtml(pkg.arch)} system package</p>
           <div class="meta-row">

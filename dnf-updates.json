@@ -6,31 +6,10 @@
       "version": "1.147.0-1794903054.el8",
       "repository": "code",
       "size": "1.1 GiB",
-      "old_version": "1.145.3-1794015219.el8"
-    },
-    {
-      "name": "epiphany-runtime",
-      "arch": "x86_64",
-      "version": "1:50.6-6.fc44",
-      "repository": "updates",
-      "size": "6.8 MiB",
-      "old_version": "1:50.6-1.fc44"
-    },
-    {
-      "name": "exfatprogs",
-      "arch": "x86_64",
-      "version": "1.4.4-1.fc44",
-      "repository": "updates",
-      "size": "380.9 KiB",
-      "old_version": "1.4.3-1.fc44"
-    },
-    {
-      "name": "ffmpeg-free",
-      "arch": "x86_64",
-      "version": "8.1.3-3.fc44",
-      "repository": "updates",
-      "size": "2.6 MiB",
-      "old_version": "8.1.3-2.fc44"
+      "old_version": "1.145.3-1794015219.el8",
+      "advisory": "",
+      "type": "unclassified",
+      "severity": "None"
     },
     {
       "name": "firefox",
@@ -38,7 +17,10 @@
       "version": "160.0-1.fc44",
       "repository": "updates",
       "size": "299.5 MiB",
-      "old_version": "159.0.1-1.fc44"
+      "old_version": "159.0.1-1.fc44",
+      "advisory": "FEDORA-2026-3f4f1138c4",
+      "type": "security",
+      "severity": "Critical"
     },
     {
       "name": "firefox-langpacks",
@@ -46,31 +28,10 @@
       "version": "160.0-1.fc44",
       "repository": "updates",
       "size": "48.8 MiB",
-      "old_version": "159.0.1-1.fc44"
-    },
-    {
-      "name": "freerdp-libs",
-      "arch": "x86_64",
-      "version": "2:3.33.1-1.fc44",
-      "repository": "updates",
-      "size": "4.1 MiB",
-      "old_version": "2:3.32.2-1.fc44"
-    },
-    {
-      "name": "fribidi",
-      "arch": "i686",
-      "version": "1.0.18-1.fc44",
-      "repository": "updates",
-      "size": "409.3 KiB",
-      "old_version": "1.0.16-4.fc44"
-    },
-    {
-      "name": "fribidi",
-      "arch": "x86_64",
-      "version": "1.0.18-1.fc44",
-      "repository": "updates",
-      "size": "407.2 KiB",
-      "old_version": "1.0.16-4.fc44"
+      "old_version": "159.0.1-1.fc44",
+      "advisory": "FEDORA-2026-3f4f1138c4",
+      "type": "security",
+      "severity": "Critical"
     },
     {
       "name": "java-25-openjdk-crypto-adapter",
@@ -78,7 +39,10 @@
       "version": "1:25.0.5.0.8-3.1.fc44",
       "repository": "updates",
       "size": "506.4 KiB",
-      "old_version": "1:25.0.4.1.1-1.1.fc44"
+      "old_version": "1:25.0.4.1.1-1.1.fc44",
+      "advisory": "",
+      "type": "unclassified",
+      "severity": "None"
     },
     {
       "name": "java-25-openjdk-headless",
@@ -86,23 +50,10 @@
       "version": "1:25.0.5.0.8-3.1.fc44",
       "repository": "updates",
       "size": "237.0 MiB",
-      "old_version": "1:25.0.4.1.1-1.1.fc44"
-    },
-    {
-      "name": "kernel-tools",
-      "arch": "x86_64",
-      "version": "7.3.4-200.fc44",
-      "repository": "updates",
-      "size": "872.1 KiB",
-      "old_version": "7.3.3-200.fc44"
-    },
-    {
-      "name": "kernel-tools-libs",
-      "arch": "x86_64",
-      "version": "7.3.4-200.fc44",
-      "repository": "updates",
-      "size": "30.2 KiB",
-      "old_version": "7.3.3-200.fc44"
+      "old_version": "1:25.0.4.1.1-1.1.fc44",
+      "advisory": "",
+      "type": "unclassified",
+      "severity": "None"
     },
     {
       "name": "kf6-filesystem",
@@ -110,7 +61,10 @@
       "version": "6.32.0-1.fc44",
       "repository": "updates",
       "size": "1.5 KiB",
-      "old_version": "6.31.0-1.fc44"
+      "old_version": "6.31.0-1.fc44",
+      "advisory": "FEDORA-2026-5cc225ea97",
+      "type": "enhancement",
+      "severity": "None"
     },
     {
       "name": "kf6-karchive",
@@ -118,7 +72,10 @@
       "version": "6.32.0-1.fc44",
       "repository": "updates",
       "size": "883.5 KiB",
-      "old_version": "6.31.0-1.fc44"
+      "old_version": "6.31.0-1.fc44",
+      "advisory": "FEDORA-2026-5cc225ea97",
+      "type": "enhancement",
+      "severity": "None"
     },
     {
       "name": "kf6-kimageformats",
@@ -126,7 +83,10 @@
       "version": "6.32.0-1.fc44",
       "repository": "updates",
       "size": "3.1 MiB",
-      "old_version": "6.31.0-1.fc44"
+      "old_version": "6.31.0-1.fc44",
+      "advisory": "FEDORA-2026-5cc225ea97",
+      "type": "enhancement",
+      "severity": "None"
     },
     {
       "name": "libaom",
@@ -134,7 +94,10 @@
       "version": "3.15.3-1.fc44",
       "repository": "updates",
       "size": "3.9 MiB",
-      "old_version": "3.15.2-1.fc44"
+      "old_version": "3.15.2-1.fc44",
+      "advisory": "FEDORA-2026-eb49244163",
+      "type": "bugfix",
+      "severity": "None"
     },
     {
       "name": "libaom",
@@ -142,47 +105,10 @@
       "version": "3.15.3-1.fc44",
       "repository": "updates",
       "size": "5.4 MiB",
-      "old_version": "3.15.2-1.fc44"
-    },
-    {
-      "name": "libavcodec-free",
-      "arch": "x86_64",
-      "version": "8.1.3-3.fc44",
-      "repository": "updates",
-      "size": "10.4 MiB",
-      "old_version": "8.1.3-2.fc44"
-    },
-    {
-      "name": "libavdevice-free",
-      "arch": "x86_64",
-      "version": "8.1.3-3.fc44",
-      "repository": "updates",
-      "size": "248.2 KiB",
-      "old_version": "8.1.3-2.fc44"
-    },
-    {
-      "name": "libavfilter-free",
-      "arch": "x86_64",
-      "version": "8.1.3-3.fc44",
-      "repository": "updates",
-      "size": "4.3 MiB",
-      "old_version": "8.1.3-2.fc44"
-    },
-    {
-      "name": "libavformat-free",
-      "arch": "x86_64",
-      "version": "8.1.3-3.fc44",
-      "repository": "updates",
-      "size": "2.8 MiB",
-      "old_version": "8.1.3-2.fc44"
-    },
-    {
-      "name": "libavutil-free",
-      "arch": "x86_64",
-      "version": "8.1.3-3.fc44",
-      "repository": "updates",
-      "size": "975.2 KiB",
-      "old_version": "8.1.3-2.fc44"
+      "old_version": "3.15.2-1.fc44",
+      "advisory": "FEDORA-2026-eb49244163",
+      "type": "bugfix",
+      "severity": "None"
     },
     {
       "name": "libepubgen",
@@ -190,7 +116,10 @@
       "version": ".1.2-1.fc44",
       "repository": "updates",
       "size": "396.3 KiB",
-      "old_version": ".1.1-22.fc44"
+      "old_version": ".1.1-22.fc44",
+      "advisory": "FEDORA-2026-a619d6e679",
+      "type": "enhancement",
+      "severity": "None"
     },
     {
       "name": "libluksmeta",
@@ -198,7 +127,10 @@
       "version": "11-1.fc44",
       "repository": "updates",
       "size": "45.0 KiB",
-      "old_version": "10-2.fc44"
+      "old_version": "10-2.fc44",
+      "advisory": "FEDORA-2026-3911df8fde",
+      "type": "security",
+      "severity": "Moderate"
     },
     {
       "name": "libodfgen",
@@ -206,7 +138,10 @@
       "version": ".1.9-1.fc44",
       "repository": "updates",
       "size": "765.8 KiB",
-      "old_version": ".1.8-16.fc44"
+      "old_version": ".1.8-16.fc44",
+      "advisory": "FEDORA-2026-490c012f7e",
+      "type": "bugfix",
+      "severity": "Low"
     },
     {
       "name": "librados2",
@@ -214,7 +149,10 @@
       "version": "2:20.2.5-1.fc44",
       "repository": "updates",
       "size": "16.3 MiB",
-      "old_version": "2:20.2.4-1.fc44"
+      "old_version": "2:20.2.4-1.fc44",
+      "advisory": "FEDORA-2026-b3de31117c",
+      "type": "bugfix",
+      "severity": "Low"
     },
     {
       "name": "librbd1",
@@ -222,7 +160,10 @@
       "version": "2:20.2.5-1.fc44",
       "repository": "updates",
       "size": "12.8 MiB",
-      "old_version": "2:20.2.4-1.fc44"
+      "old_version": "2:20.2.4-1.fc44",
+      "advisory": "FEDORA-2026-b3de31117c",
+      "type": "bugfix",
+      "severity": "Low"
     },
     {
       "name": "librepo",
@@ -230,23 +171,10 @@
       "version": "1.22.0-1.fc44",
       "repository": "updates",
       "size": "257.0 KiB",
-      "old_version": "1.21.2-1.fc44"
-    },
-    {
-      "name": "libswresample-free",
-      "arch": "x86_64",
-      "version": "8.1.3-3.fc44",
-      "repository": "updates",
-      "size": "155.2 KiB",
-      "old_version": "8.1.3-2.fc44"
-    },
-    {
-      "name": "libswscale-free",
-      "arch": "x86_64",
-      "version": "8.1.3-3.fc44",
-      "repository": "updates",
-      "size": "1.0 MiB",
-      "old_version": "8.1.3-2.fc44"
+      "old_version": "1.21.2-1.fc44",
+      "advisory": "FEDORA-2026-2f91c5bb40",
+      "type": "unspecified",
+      "severity": "None"
     },
     {
       "name": "libvirt-client",
@@ -254,7 +182,10 @@
       "version": "12.0.0-6.fc44",
       "repository": "updates",
       "size": "996.4 KiB",
-      "old_version": "12.0.0-5.fc44"
+      "old_version": "12.0.0-5.fc44",
+      "advisory": "FEDORA-2026-e9531fdef1",
+      "type": "security",
+      "severity": "Moderate"
     },
     {
       "name": "libvirt-daemon",
@@ -262,7 +193,10 @@
       "version": "12.0.0-6.fc44",
       "repository": "updates",
       "size": "735.7 KiB",
-      "old_version": "12.0.0-5.fc44"
+      "old_version": "12.0.0-5.fc44",
+      "advisory": "FEDORA-2026-e9531fdef1",
+      "type": "security",
+      "severity": "Moderate"
     },
     {
       "name": "libvirt-daemon-common",
@@ -270,7 +204,10 @@
       "version": "12.0.0-6.fc44",
       "repository": "updates",
       "size": "457.3 KiB",
-      "old_version": "12.0.0-5.fc44"
+      "old_version": "12.0.0-5.fc44",
+      "advisory": "",
+      "type": "unclassified",
+      "severity": "None"
     },
     {
       "name": "libvirt-daemon-config-network",
@@ -278,7 +215,10 @@
       "version": "12.0.0-6.fc44",
       "repository": "updates",
       "size": "470.0   B",
-      "old_version": "12.0.0-5.fc44"
+      "old_version": "12.0.0-5.fc44",
+      "advisory": "",
+      "type": "unclassified",
+      "severity": "None"
     },
     {
       "name": "libvirt-daemon-driver-interface",
@@ -286,7 +226,10 @@
       "version": "12.0.0-6.fc44",
       "repository": "updates",
       "size": "758.4 KiB",
-      "old_version": "12.0.0-5.fc44"
+      "old_version": "12.0.0-5.fc44",
+      "advisory": "",
+      "type": "unclassified",
+      "severity": "None"
     },
     {
       "name": "libvirt-daemon-driver-network",
@@ -294,7 +237,10 @@
       "version": "12.0.0-6.fc44",
       "repository": "updates",
       "size": "888.2 KiB",
-      "old_version": "12.0.0-5.fc44"
+      "old_version": "12.0.0-5.fc44",
+      "advisory": "",
+      "type": "unclassified",
+      "severity": "None"
     },
     {
       "name": "libvirt-daemon-driver-nodedev",
@@ -302,7 +248,10 @@
       "version": "12.0.0-6.fc44",
       "repository": "updates",
       "size": "823.1 KiB",
-      "old_version": "12.0.0-5.fc44"
+      "old_version": "12.0.0-5.fc44",
+      "advisory": "",
+      "type": "unclassified",
+      "severity": "None"
     },
     {
       "name": "libvirt-daemon-driver-nwfilter",
@@ -310,7 +259,10 @@
       "version": "12.0.0-6.fc44",
       "repository": "updates",
       "size": "848.1 KiB",
-      "old_version": "12.0.0-5.fc44"
+      "old_version": "12.0.0-5.fc44",
+      "advisory": "",
+      "type": "unclassified",
+      "severity": "None"
     },
     {
       "name": "libvirt-daemon-driver-qemu",
@@ -318,7 +270,10 @@
       "version": "12.0.0-6.fc44",
       "repository": "updates",
       "size": "2.9 MiB",
-      "old_version": "12.0.0-5.fc44"
+      "old_version": "12.0.0-5.fc44",
+      "advisory": "",
+      "type": "unclassified",
+      "severity": "None"
     },
     {
       "name": "libvirt-daemon-driver-secret",
@@ -326,7 +281,10 @@
       "version": "12.0.0-6.fc44",
       "repository": "updates",
       "size": "750.2 KiB",
-      "old_version": "12.0.0-5.fc44"
+      "old_version": "12.0.0-5.fc44",
+      "advisory": "",
+      "type": "unclassified",
+      "severity": "None"
     },
     {
       "name": "libvirt-daemon-driver-storage",
@@ -334,7 +292,10 @@
       "version": "12.0.0-6.fc44",
       "repository": "updates",
       "size": "0.0   B",
-      "old_version": "12.0.0-5.fc44"
+      "old_version": "12.0.0-5.fc44",
+      "advisory": "FEDORA-2026-e9531fdef1",
+      "type": "security",
+      "severity": "Moderate"
     },
     {
       "name": "libvirt-daemon-driver-storage-core",
@@ -342,7 +303,10 @@
       "version": "12.0.0-6.fc44",
       "repository": "updates",
       "size": "903.2 KiB",
-      "old_version": "12.0.0-5.fc44"
+      "old_version": "12.0.0-5.fc44",
+      "advisory": "",
+      "type": "unclassified",
+      "severity": "None"
     },
     {
       "name": "libvirt-daemon-driver-storage-disk",
@@ -350,7 +314,10 @@
       "version": "12.0.0-6.fc44",
       "repository": "updates",
       "size": "27.7 KiB",
-      "old_version": "12.0.0-5.fc44"
+      "old_version": "12.0.0-5.fc44",
+      "advisory": "",
+      "type": "unclassified",
+      "severity": "None"
     },
     {
       "name": "libvirt-daemon-driver-storage-gluster",
@@ -358,7 +325,10 @@
       "version": "12.0.0-6.fc44",
       "repository": "updates",
       "size": "35.1 KiB",
-      "old_version": "12.0.0-5.fc44"
+      "old_version": "12.0.0-5.fc44",
+      "advisory": "",
+      "type": "unclassified",
+      "severity": "None"
     },
     {
       "name": "libvirt-daemon-driver-storage-iscsi",
@@ -366,7 +336,10 @@
       "version": "12.0.0-6.fc44",
       "repository": "updates",
       "size": "19.6 KiB",
-      "old_version": "12.0.0-5.fc44"
+      "old_version": "12.0.0-5.fc44",
+      "advisory": "",
+      "type": "unclassified",
+      "severity": "None"
     },
     {
       "name": "libvirt-daemon-driver-storage-iscsi-direct",
@@ -374,7 +347,10 @@
       "version": "12.0.0-6.fc44",
       "repository": "updates",
       "size": "27.7 KiB",
-      "old_version": "12.0.0-5.fc44"
+      "old_version": "12.0.0-5.fc44",
+      "advisory": "",
+      "type": "unclassified",
+      "severity": "None"
     },
     {
       "name": "libvirt-daemon-driver-storage-logical",
@@ -382,7 +358,10 @@
       "version": "12.0.0-6.fc44",
       "repository": "updates",
       "size": "27.8 KiB",
-      "old_version": "12.0.0-5.fc44"
+      "old_version": "12.0.0-5.fc44",
+      "advisory": "",
+      "type": "unclassified",
+      "severity": "None"
     },
     {
       "name": "libvirt-daemon-driver-storage-mpath",
@@ -390,7 +369,10 @@
       "version": "12.0.0-6.fc44",
       "repository": "updates",
       "size": "15.5 KiB",
-      "old_version": "12.0.0-5.fc44"
+      "old_version": "12.0.0-5.fc44",
+      "advisory": "",
+      "type": "unclassified",
+      "severity": "None"
     },
     {
       "name": "libvirt-daemon-driver-storage-rbd",
@@ -398,7 +380,10 @@
       "version": "12.0.0-6.fc44",
       "repository": "updates",
       "size": "39.9 KiB",
-      "old_version": "12.0.0-5.fc44"
+      "old_version": "12.0.0-5.fc44",
+      "advisory": "",
+      "type": "unclassified",
+      "severity": "None"
     },
     {
       "name": "libvirt-daemon-driver-storage-scsi",
@@ -406,7 +391,10 @@
       "version": "12.0.0-6.fc44",
       "repository": "updates",
       "size": "19.6 KiB",
-      "old_version": "12.0.0-5.fc44"
+      "old_version": "12.0.0-5.fc44",
+      "advisory": "",
+      "type": "unclassified",
+      "severity": "None"
     },
     {
       "name": "libvirt-daemon-kvm",
@@ -414,7 +402,10 @@
       "version": "12.0.0-6.fc44",
       "repository": "updates",
       "size": "0.0   B",
-      "old_version": "12.0.0-5.fc44"
+      "old_version": "12.0.0-5.fc44",
+      "advisory": "",
+      "type": "unclassified",
+      "severity": "None"
     },
     {
       "name": "libvirt-daemon-lock",
@@ -422,7 +413,10 @@
       "version": "12.0.0-6.fc44",
       "repository": "updates",
       "size": "99.5 KiB",
-      "old_version": "12.0.0-5.fc44"
+      "old_version": "12.0.0-5.fc44",
+      "advisory": "",
+      "type": "unclassified",
+      "severity": "None"
     },
     {
       "name": "libvirt-daemon-log",
@@ -430,7 +424,10 @@
       "version": "12.0.0-6.fc44",
       "repository": "updates",
       "size": "110.3 KiB",
-      "old_version": "12.0.0-5.fc44"
+      "old_version": "12.0.0-5.fc44",
+      "advisory": "",
+      "type": "unclassified",
+      "severity": "None"
     },
     {
       "name": "libvirt-daemon-plugin-lockd",
@@ -438,7 +435,10 @@
       "version": "12.0.0-6.fc44",
       "repository": "updates",
       "size": "27.5 KiB",
-      "old_version": "12.0.0-5.fc44"
+      "old_version": "12.0.0-5.fc44",
+      "advisory": "",
+      "type": "unclassified",
+      "severity": "None"
     },
     {
       "name": "libvirt-daemon-proxy",
@@ -446,7 +446,10 @@
       "version": "12.0.0-6.fc44",
       "repository": "updates",
       "size": "733.5 KiB",
-      "old_version": "12.0.0-5.fc44"
+      "old_version": "12.0.0-5.fc44",
+      "advisory": "",
+      "type": "unclassified",
+      "severity": "None"
     },
     {
       "name": "libvirt-libs",
@@ -454,7 +457,10 @@
       "version": "12.0.0-6.fc44",
       "repository": "updates",
       "size": "30.3 MiB",
-      "old_version": "12.0.0-5.fc44"
+      "old_version": "12.0.0-5.fc44",
+      "advisory": "FEDORA-2026-e9531fdef1",
+      "type": "security",
+      "severity": "Moderate"
     },
     {
       "name": "libvirt-ssh-proxy",
@@ -462,7 +468,10 @@
       "version": "12.0.0-6.fc44",
       "repository": "updates",
       "size": "19.7 KiB",
-      "old_version": "12.0.0-5.fc44"
+      "old_version": "12.0.0-5.fc44",
+      "advisory": "",
+      "type": "unclassified",
+      "severity": "None"
     },
     {
       "name": "libvisio",
@@ -470,15 +479,10 @@
       "version": ".1.12-1.fc44",
       "repository": "updates",
       "size": "716.7 KiB",
-      "old_version": ".1.11-1.fc44"
-    },
-    {
-      "name": "libwinpr",
-      "arch": "x86_64",
-      "version": "2:3.33.1-1.fc44",
-      "repository": "updates",
-      "size": "1.4 MiB",
-      "old_version": "2:3.32.2-1.fc44"
+      "old_version": ".1.11-1.fc44",
+      "advisory": "FEDORA-2026-6312089b1d",
+      "type": "bugfix",
+      "severity": "Low"
     },
     {
       "name": "libxmlb",
@@ -486,7 +490,10 @@
       "version": ".3.30-1.fc44",
       "repository": "updates",
       "size": "292.6 KiB",
-      "old_version": ".3.29-1.fc44"
+      "old_version": ".3.29-1.fc44",
+      "advisory": "FEDORA-2026-ca63d9b155",
+      "type": "bugfix",
+      "severity": "Low"
     },
     {
       "name": "luksmeta",
@@ -494,7 +501,10 @@
       "version": "11-1.fc44",
       "repository": "updates",
       "size": "23.4 KiB",
-      "old_version": "10-2.fc44"
+      "old_version": "10-2.fc44",
+      "advisory": "FEDORA-2026-3911df8fde",
+      "type": "security",
+      "severity": "Moderate"
     },
     {
       "name": "mesa-dri-drivers",
@@ -502,7 +512,10 @@
       "version": "26.2.7-1.fc44",
       "repository": "updates",
       "size": "56.7 MiB",
-      "old_version": "26.2.6-1.fc44"
+      "old_version": "26.2.6-1.fc44",
+      "advisory": "",
+      "type": "unclassified",
+      "severity": "None"
     },
     {
       "name": "mesa-dri-drivers",
@@ -510,7 +523,10 @@
       "version": "26.2.7-1.fc44",
       "repository": "updates",
       "size": "53.2 MiB",
-      "old_version": "26.2.6-1.fc44"
+      "old_version": "26.2.6-1.fc44",
+      "advisory": "",
+      "type": "unclassified",
+      "severity": "None"
     },
     {
       "name": "mesa-filesystem",
@@ -518,7 +534,10 @@
       "version": "26.2.7-1.fc44",
       "repository": "updates",
       "size": "3.6 KiB",
-      "old_version": "26.2.6-1.fc44"
+      "old_version": "26.2.6-1.fc44",
+      "advisory": "FEDORA-2026-87bbf502ca",
+      "type": "enhancement",
+      "severity": "None"
     },
     {
       "name": "mesa-filesystem",
@@ -526,7 +545,10 @@
       "version": "26.2.7-1.fc44",
       "repository": "updates",
       "size": "3.6 KiB",
-      "old_version": "26.2.6-1.fc44"
+      "old_version": "26.2.6-1.fc44",
+      "advisory": "FEDORA-2026-87bbf502ca",
+      "type": "enhancement",
+      "severity": "None"
     },
     {
       "name": "mesa-libEGL",
@@ -534,7 +556,10 @@
       "version": "26.2.7-1.fc44",
       "repository": "updates",
       "size": "398.4 KiB",
-      "old_version": "26.2.6-1.fc44"
+      "old_version": "26.2.6-1.fc44",
+      "advisory": "FEDORA-2026-87bbf502ca",
+      "type": "enhancement",
+      "severity": "None"
     },
     {
       "name": "mesa-libGL",
@@ -542,7 +567,10 @@
       "version": "26.2.7-1.fc44",
       "repository": "updates",
       "size": "349.5 KiB",
-      "old_version": "26.2.6-1.fc44"
+      "old_version": "26.2.6-1.fc44",
+      "advisory": "FEDORA-2026-87bbf502ca",
+      "type": "enhancement",
+      "severity": "None"
     },
     {
       "name": "mesa-libGL",
@@ -550,7 +578,10 @@
       "version": "26.2.7-1.fc44",
       "repository": "updates",
       "size": "374.2 KiB",
-      "old_version": "26.2.6-1.fc44"
+      "old_version": "26.2.6-1.fc44",
+      "advisory": "FEDORA-2026-87bbf502ca",
+      "type": "enhancement",
+      "severity": "None"
     },
     {
       "name": "mesa-libgbm",
@@ -558,7 +589,10 @@
       "version": "26.2.7-1.fc44",
       "repository": "updates",
       "size": "18.8 KiB",
-      "old_version": "26.2.6-1.fc44"
+      "old_version": "26.2.6-1.fc44",
+      "advisory": "FEDORA-2026-87bbf502ca",
+      "type": "enhancement",
+      "severity": "None"
     },
     {
       "name": "mesa-libgbm",
@@ -566,7 +600,10 @@
       "version": "26.2.7-1.fc44",
       "repository": "updates",
       "size": "19.5 KiB",
-      "old_version": "26.2.6-1.fc44"
+      "old_version": "26.2.6-1.fc44",
+      "advisory": "FEDORA-2026-87bbf502ca",
+      "type": "enhancement",
+      "severity": "None"
     },
     {
       "name": "mesa-vulkan-drivers",
@@ -574,7 +611,10 @@
       "version": "26.2.7-1.fc44",
       "repository": "updates",
       "size": "179.0 MiB",
-      "old_version": "26.2.6-1.fc44"
+      "old_version": "26.2.6-1.fc44",
+      "advisory": "",
+      "type": "unclassified",
+      "severity": "None"
     },
     {
       "name": "mesa-vulkan-drivers",
@@ -582,7 +622,10 @@
       "version": "26.2.7-1.fc44",
       "repository": "updates",
       "size": "174.0 MiB",
-      "old_version": "26.2.6-1.fc44"
+      "old_version": "26.2.6-1.fc44",
+      "advisory": "",
+      "type": "unclassified",
+      "severity": "None"
     },
     {
       "name": "mod_http2",
@@ -590,15 +633,10 @@
       "version": "2.0.42-2.fc44",
       "repository": "updates",
       "size": "436.2 KiB",
-      "old_version": "2.0.39-1.fc44"
-    },
-    {
-      "name": "openapv-libs",
-      "arch": "x86_64",
-      "version": "1.1.3.0-1.fc44",
-      "repository": "updates",
-      "size": "145.7 KiB",
-      "old_version": ".2.1.2-1.fc44"
+      "old_version": "2.0.39-1.fc44",
+      "advisory": "FEDORA-2026-2105db9ca3",
+      "type": "security",
+      "severity": "Critical"
     },
     {
       "name": "qt6-qtdeclarative",
@@ -606,16 +644,19 @@
       "version": "6.11.2-3.fc44",
       "repository": "updates",
       "size": "59.3 MiB",
-      "old_version": "6.11.2-2.fc44"
+      "old_version": "6.11.2-2.fc44",
+      "advisory": "FEDORA-2026-2b339bf87a",
+      "type": "bugfix",
+      "severity": "None"
     }
   ],
-  "count": 76,
+  "count": 59,
   "installing": 5,
-  "replacing": 76,
+  "replacing": 59,
   "removing": 5,
-  "download_size": "880 MiB",
+  "download_size": "2.3 GiB",
   "extra_size": "69 MiB",
-  "install_size": "3 GiB",
+  "install_size": "2 GiB",
   "remove_size": "2 GiB",
   "error": null
 }

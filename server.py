@@ -67,6 +67,61 @@ def format_size(byte_size):
     return f"{byte_size} B"
 
 
+def get_advisories():
+    try:
+        result = subprocess.run(
+            ["dnf5", "updateinfo", "list", "--json", "--available"],
+            capture_output=True,
+            text=True,
+            timeout=60,
+        )
+        if result.returncode != 0:
+            return {}
+        advisories = json.loads(result.stdout)
+    except (json.JSONDecodeError, subprocess.TimeoutExpired, FileNotFoundError):
+        return {}
+
+    by_package = {}
+    for advisory in advisories:
+        nevra = advisory.get("nevra", "")
+        package_name = nevra.rsplit("-", 2)[0] if "-" in nevra else nevra
+        if package_name and "." in package_name:
+            package_name = package_name.rsplit(".", 1)[0]
+
+        package_name = re.sub(r"-[^-]+-[^-]+(?:\.[^.]+)?$", "", package_name)
+        existing = by_package.get(package_name)
+        priority = (advisory.get("type", "other").lower(),
+                    advisory.get("severity", "none").lower())
+        if existing:
+            existing_priority = (existing["type"].lower(), existing["severity"].lower())
+            priority_rank = {"critical": 5, "important": 4, "moderate": 3,
+                             "low": 2, "none": 1}
+            if priority_rank.get(priority[1], 0) > priority_rank.get(existing_priority[1], 0):
+                by_package[package_name] = {
+                    "advisory": advisory.get("name", ""),
+                    "type": advisory.get("type", "other"),
+                    "severity": advisory.get("severity", "None"),
+                }
+        else:
+            by_package[package_name] = {
+                "advisory": advisory.get("name", ""),
+                "type": advisory.get("type", "other"),
+                "severity": advisory.get("severity", "None"),
+            }
+    return by_package
+
+
+def apply_advisories(data):
+    advisories = get_advisories()
+    for package in data.get("packages", []):
+        package.update(advisories.get(package["name"], {
+            "advisory": "",
+            "type": "unclassified",
+            "severity": "None",
+        }))
+    return data
+
+
 def parse_dnf(output):
     upgrades = []
     current = None
@@ -146,6 +201,7 @@ def refresh_updates():
     result = subprocess.run(command, capture_output=True, text=True, timeout=240)
     output = result.stdout + "\n" + result.stderr
     data = parse_dnf(output)
+    apply_advisories(data)
     data["error"] = None if data["count"] else (
         "No upgrades found" if result.returncode in (0, 1) else output[-4000:]
     )
@@ -158,6 +214,7 @@ def get_updates(refresh=False):
         return refresh_updates()
     try:
         data = json.loads(CACHE.read_text(encoding="utf-8"))
+        apply_advisories(data)
         package_total = sum(
             parse_size(package.get("size", ""))
             for package in data.get("packages", [])
