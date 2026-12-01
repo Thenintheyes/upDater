@@ -31,6 +31,7 @@ UPGRADE_JOBS_LOCK = threading.Lock()
 UPGRADE_QUEUE = Queue()
 UPGRADE_WORKER = None
 UPGRADE_WORKER_LOCK = threading.Lock()
+REFRESH_LOCK = threading.Lock()
 
 
 def parse_size(size_text):
@@ -84,11 +85,12 @@ def get_advisories():
     by_package = {}
     for advisory in advisories:
         nevra = advisory.get("nevra", "")
-        package_name = nevra.rsplit("-", 2)[0] if "-" in nevra else nevra
-        if package_name and "." in package_name:
+        package_name = nevra
+        if "." in package_name:
             package_name = package_name.rsplit(".", 1)[0]
-
-        package_name = re.sub(r"-[^-]+-[^-]+(?:\.[^.]+)?$", "", package_name)
+        match = re.match(r"^(.+)-[^-]+-[^-]+$", package_name)
+        if match:
+            package_name = match.group(1)
         existing = by_package.get(package_name)
         priority = (advisory.get("type", "other").lower(),
                     advisory.get("severity", "none").lower())
@@ -124,6 +126,7 @@ def apply_advisories(data):
 
 def parse_dnf(output):
     upgrades = []
+    removed = {}
     current = None
     pending = None
 
@@ -132,7 +135,14 @@ def parse_dnf(output):
             current = "upgrading"
             continue
         if line.strip() in ("Installing:", "Replacing:", "Removing:"):
-            current = None
+            if line.strip() == "Installing:":
+                current = "installing"
+            elif line.strip() == "Replacing:":
+                current = "replacing"
+            elif line.strip() == "Removing:":
+                current = "removing"
+            else:
+                current = None
             continue
         if line.strip() == "Transaction Summary:":
             current = None
@@ -147,16 +157,11 @@ def parse_dnf(output):
             continue
 
         match = REPOSITORY_RE.match(line)
-        if not match or current != "upgrading":
+        if not match or current not in ("upgrading", "installing", "replacing", "removing"):
             continue
 
         data = match.groupdict()
-        if "replacing" in line.lower():
-            if pending:
-                pending["old_version"] = data["version"].lstrip("0:")
-            continue
-
-        pending = {
+        package = {
             "name": data["name"],
             "arch": data["arch"],
             "version": data["version"].lstrip("0:"),
@@ -164,7 +169,26 @@ def parse_dnf(output):
             "size": data["size"].strip(),
             "old_version": "",
         }
-        upgrades.append(pending)
+        key = (package["name"], package["arch"])
+        if current == "removing":
+            removed[key] = package["version"]
+            continue
+        if current in ("upgrading", "installing", "replacing"):
+            existing = next(
+                (item for item in upgrades if (item["name"], item["arch"]) == key),
+                None,
+            )
+            if existing:
+                existing["version"] = package["version"]
+                existing["size"] = package["size"]
+                existing["repository"] = package["repository"]
+            else:
+                upgrades.append(package)
+
+    for package in upgrades:
+        key = (package["name"], package["arch"])
+        if key in removed:
+            package["old_version"] = removed[key]
 
     counts = {name: int(count) for name, count in COUNT_RE.findall(output)}
     total_match = TOTAL_RE.search(output)
@@ -182,7 +206,7 @@ def parse_dnf(output):
 
     return {
         "packages": upgrades,
-        "count": counts.get("Upgrading", len(upgrades)),
+        "count": len(upgrades),
         "installing": counts.get("Installing", 0),
         "replacing": counts.get("Replacing", 0),
         "removing": counts.get("Removing", 0),
@@ -194,19 +218,20 @@ def parse_dnf(output):
 
 
 def refresh_updates():
-    command = [
-        "dnf", "upgrade", "--assumeno", "--skip-file-locks",
-        "--setopt=keepcache=true",
-    ]
-    result = subprocess.run(command, capture_output=True, text=True, timeout=240)
-    output = result.stdout + "\n" + result.stderr
-    data = parse_dnf(output)
-    apply_advisories(data)
-    data["error"] = None if data["count"] else (
-        "No upgrades found" if result.returncode in (0, 1) else output[-4000:]
-    )
-    CACHE.write_text(json.dumps(data, indent=2), encoding="utf-8")
-    return data
+    with REFRESH_LOCK:
+        command = [
+            "dnf", "upgrade", "--assumeno", "--skip-file-locks",
+            "--setopt=keepcache=true",
+        ]
+        result = subprocess.run(command, capture_output=True, text=True, timeout=240)
+        output = result.stdout + "\n" + result.stderr
+        data = parse_dnf(output)
+        apply_advisories(data)
+        data["error"] = None if data["count"] else (
+            "No upgrades found" if result.returncode in (0, 1) else output[-4000:]
+        )
+        CACHE.write_text(json.dumps(data, indent=2), encoding="utf-8")
+        return data
 
 
 def get_updates(refresh=False):
@@ -300,11 +325,14 @@ class Handler(SimpleHTTPRequestHandler):
 
     def json_response(self, data, status=200):
         body = json.dumps(data).encode("utf-8")
-        self.send_response(status)
-        self.send_header("Content-Type", "application/json")
-        self.send_header("Content-Length", str(len(body)))
-        self.end_headers()
-        self.wfile.write(body)
+        try:
+            self.send_response(status)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+        except (BrokenPipeError, ConnectionResetError):
+            return
 
     def do_GET(self):
         parsed = urllib.parse.urlparse(self.path)
@@ -348,6 +376,19 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    server = ThreadingHTTPServer(("127.0.0.1", 4173), Handler)
+    class ReusableHTTPServer(ThreadingHTTPServer):
+        allow_reuse_address = True
+
+    try:
+        server = ReusableHTTPServer(("127.0.0.1", 4173), Handler)
+    except OSError as exc:
+        if exc.errno == 98:
+            print(
+                "Server is already running at http://127.0.0.1:4173\n"
+                "Stop the existing process before starting another one."
+            )
+        else:
+            print(f"Could not start server: {exc}")
+        raise SystemExit(0)
     print("Fedora Software running at http://127.0.0.1:4173")
     server.serve_forever()
