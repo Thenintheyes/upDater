@@ -300,8 +300,6 @@ def upgrade_worker():
             if not match:
                 raise RuntimeError("The package worker returned an invalid status")
             return_code = int(match.group(1))
-            if return_code == 0:
-                refresh_updates()
             with UPGRADE_JOBS_LOCK:
                 job = UPGRADE_JOBS[job_id]
                 job["status"] = "completed" if return_code == 0 else "failed"

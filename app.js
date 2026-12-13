@@ -45,8 +45,12 @@ async function startUpgrade(card, button, packageName) {
     }
     showToast(`${card.dataset.name} update started`);
     await waitForUpgrade(data.job);
-    await loadUpdates(true);
-    showToast(`${card.dataset.name} updated successfully`);
+    if (await loadUpdates(true)) {
+      showToast(`${card.dataset.name} updated successfully`);
+    } else {
+      setUpgradeProgress(button, false);
+      card.classList.remove("updating");
+    }
   } catch (error) {
     setUpgradeProgress(button, false);
     card.classList.remove("updating");
@@ -165,8 +169,10 @@ async function loadUpdates(refresh = false) {
     document.getElementById("downloadSize").textContent = data.download_size || "0 MiB";
     document.getElementById("installSize").textContent =
       data.extra_size || "0 MiB";
+    return true;
   } catch (error) {
     showToast(error instanceof Error ? error.message : "Could not read DNF package updates");
+    return false;
   }
 }
 
@@ -219,10 +225,20 @@ document.getElementById("updateAllButton").addEventListener("click", (event) => 
     const data = await response.json();
     if (!response.ok || !data.job) throw new Error(data.error || "Could not start the system update");
     await waitForUpgrade(data.job);
-    await loadUpdates(true);
+    const refreshed = await loadUpdates(true);
     button.classList.remove("updating");
     button.querySelector("span").textContent = "Update all";
-    showToast("All updates installed");
+    if (refreshed) {
+      showToast("All updates installed");
+    } else {
+      cards.forEach((card) => {
+        const updateButton = card.querySelector(".update-button");
+        if (updateButton.classList.contains("progressing")) {
+          setUpgradeProgress(updateButton, false);
+          card.classList.remove("updating");
+        }
+      });
+    }
   }).catch((error) => {
     cards.forEach((card) => {
       const updateButton = card.querySelector(".update-button");
@@ -241,10 +257,10 @@ document.getElementById("checkButton").addEventListener("click", (event) => {
   const button = event.currentTarget;
   button.classList.add("loading");
   button.querySelector("span").textContent = "Checking";
-  loadUpdates(true).finally(() => {
+  loadUpdates(true).then((refreshed) => {
     button.classList.remove("loading");
     button.querySelector("span").textContent = "Check for updates";
-    showToast("DNF update check complete");
+    if (refreshed) showToast("DNF update check complete");
   });
 });
 
