@@ -171,6 +171,12 @@ async function loadUpdates(refresh = false) {
       data.extra_size || "0 MiB";
     return true;
   } catch (error) {
+    updateList.replaceChildren();
+    cards = [];
+    document.getElementById("availableCount").textContent = "0";
+    document.querySelector(".count-badge").textContent = "0";
+    document.getElementById("downloadSize").textContent = "0 MiB";
+    document.getElementById("installSize").textContent = "0 MiB";
     showToast(error instanceof Error ? error.message : "Could not read DNF package updates");
     return false;
   }

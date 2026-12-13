@@ -26,6 +26,12 @@ EXTRA_RE = re.compile(
     r"\(install (.+?), remove (.+?)\)\.",
     re.MULTILINE,
 )
+REPOSITORY_ERROR_RE = re.compile(
+    r"failed to (?:download metadata|synchronize cache)|"
+    r"errors during downloading metadata|curl error \(\d+\)|"
+    r"could not resolve host|couldn't resolve host|all mirrors were tried",
+    re.IGNORECASE,
+)
 UPGRADE_JOBS = {}
 UPGRADE_JOBS_LOCK = threading.Lock()
 UPGRADE_QUEUE = Queue()
@@ -220,35 +226,21 @@ def parse_dnf(output):
 def refresh_updates():
     with REFRESH_LOCK:
         command = [
-            "dnf", "upgrade", "--assumeno", "--skip-file-locks",
+            "dnf", "upgrade", "--refresh", "--assumeno", "--skip-file-locks",
             "--setopt=keepcache=true",
         ]
         result = subprocess.run(command, capture_output=True, text=True, timeout=240)
         output = result.stdout + "\n" + result.stderr
         data = parse_dnf(output)
-        apply_advisories(data)
-        data["error"] = None if data["count"] else (
-            "No upgrades found" if result.returncode in (0, 1) else output[-4000:]
-        )
+        repository_unavailable = REPOSITORY_ERROR_RE.search(output)
+        if result.returncode not in (0, 1) or repository_unavailable:
+            data = parse_dnf("")
+            data["error"] = output[-4000:] or "Could not check for package updates"
+        else:
+            apply_advisories(data)
+            data["error"] = None if data["count"] else "No upgrades found"
         CACHE.write_text(json.dumps(data, indent=2), encoding="utf-8")
         return data
-
-
-def get_updates(refresh=False):
-    if refresh or not CACHE.exists():
-        return refresh_updates()
-    try:
-        data = json.loads(CACHE.read_text(encoding="utf-8"))
-        apply_advisories(data)
-        package_total = sum(
-            parse_size(package.get("size", ""))
-            for package in data.get("packages", [])
-        )
-        if package_total:
-            data["download_size"] = format_size(package_total)
-        return data
-    except json.JSONDecodeError:
-        return refresh_updates()
 
 
 def start_upgrade(package=None):
@@ -335,9 +327,8 @@ class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         parsed = urllib.parse.urlparse(self.path)
         if parsed.path == "/api/updates":
-            refresh = urllib.parse.parse_qs(parsed.query).get("refresh") == ["1"]
             try:
-                self.json_response(get_updates(refresh))
+                self.json_response(refresh_updates())
             except Exception as exc:
                 self.json_response({"error": str(exc), "packages": [], "count": 0}, 500)
             return
